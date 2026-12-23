@@ -123,7 +123,7 @@ jobs:
 - **Amend validation**: Setup, install, build, format, available npm lint, and detected tests must succeed. In amend mode, `test:coverage` takes precedence over ordinary `test`, after existing Makefile, `test.sh`, `test-ci`, and `test:ci` choices. Preserve the default mode's existing tolerant behavior and `early-exit-on-commit` contract.
 - **Concurrency**: Templates include `cancel-in-progress: true` grouped by workflow + ref.
 
-### Template Files (`*.yml.template`)
+### Template Files (`*.template.yml`)
 
 Show consumers how to reference each workflow. The pattern is:
 

@@ -28,7 +28,7 @@ jobs:
       id-token: write
 ```
 
-See the `*.yml.template` files for per-workflow snippets.
+See the `*.template.yml` files for per-workflow snippets.
 
 ## Inputs
 
