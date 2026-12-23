@@ -25,7 +25,10 @@ function bookmarkTitlesIn(parentId) {
  * @returns {string[]} Subfolder titles.
  */
 function subfolderTitlesIn(parentId) {
-  return mockBookmarks.filter((b) => b.parentId === parentId && !b.url).map((b) => b.title);
+  return mockBookmarks
+    .filter((b) => b.parentId === parentId && !b.url)
+    .sort((left, right) => left.index - right.index)
+    .map((b) => b.title);
 }
 
 describe("managedFolderUtils — rebuildManagedSubfolder", () => {
@@ -82,6 +85,31 @@ describe("managedFolderUtils — rebuildManagedSubfolder", () => {
     expect(bookmarkTitlesIn(old.id)).toEqual(["keep me"]);
     // The half-built replacement is gone.
     expect(mockBookmarks.some((b) => b.title === "half built")).toBe(false);
+  });
+
+  it("preserves the current folder when resolving the replacement index fails", async () => {
+    const porter = addMockFolder("2", "url-porter");
+    const old = addMockFolder(porter.id, "prs");
+    addMockBookmark(old.id, "keep me", "https://example.com/keep", 0);
+
+    let didPopulate = false;
+    await expect(
+      rebuildManagedSubfolder({
+        parentId: porter.id,
+        title: "prs",
+        resolveIndex: () => {
+          throw new Error("index unavailable");
+        },
+        populate: async () => {
+          didPopulate = true;
+        },
+      }),
+    ).rejects.toThrow("index unavailable");
+
+    expect(didPopulate).toBe(false);
+    expect(subfolderTitlesIn(porter.id)).toEqual(["prs"]);
+    expect(bookmarkTitlesIn(old.id)).toEqual(["keep me"]);
+    expect(mockBookmarks.some((bookmark) => bookmark.title === stagingTitleFor("prs"))).toBe(false);
   });
 
   it("never deletes the previous folder before the replacement is populated", async () => {

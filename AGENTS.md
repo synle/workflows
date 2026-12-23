@@ -35,7 +35,7 @@ bash setup-repo-node.sh # Bootstrap a new Node repo with .gitattributes, .gitign
 
 ### Reusable Workflows (`.github/workflows/`)
 
-Every `*.yml` here is a reusable workflow triggered via `workflow_call`, each with a matching `*.yml.template` showing how consumers should reference it — with one exception: `cleanup-artifacts.yml` is this repo's own scheduled self-maintenance job, not a reusable workflow, so it has no template and cannot be called with `uses:`.
+Every `*.yml` here is a reusable workflow triggered via `workflow_call`, each with a matching `*.template.yml` showing how consumers should reference it — with one exception: `cleanup-artifacts.yml` is this repo's own scheduled self-maintenance job, not a reusable workflow, so it has no template and cannot be called with `uses:`.
 
 | Workflow                                     | Purpose                                                                                                                         |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |

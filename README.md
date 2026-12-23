@@ -84,9 +84,13 @@ curl -fsSL "https://github.com/synle/workflows/blob/main/format.sh?raw=1" | bash
 curl -fsSL "https://github.com/synle/workflows/blob/main/setup-repo-node.sh?raw=1" | bash
 ```
 
+## Testing
+
+Run `npm test` to execute the Vitest suite. The suite validates every repository `.yml` and `.yaml` file, including workflow templates, for parse errors and empty content.
+
 ## Formatting
 
-[oxfmt](https://www.npmjs.com/package/oxfmt) everywhere: JS/TS, JSON, Markdown, YAML, HTML, CSS in one pass. Config in `.oxfmtrc.json` (`printWidth: 140`). Local loop:
+[oxfmt](https://www.npmjs.com/package/oxfmt) formats JS/TS, JSON, Markdown, YAML, HTML, and CSS in one pass. Config lives in `.oxfmtrc.json` (`printWidth: 140`). Local loop:
 
 ```bash
 npm install && npm run format   # format:check is the non-mutating CI gate
