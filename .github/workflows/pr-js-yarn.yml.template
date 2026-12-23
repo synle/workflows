@@ -12,6 +12,7 @@ concurrency:
 
 jobs:
   build:
+    # The reusable workflow gives every runner a 30-minute job timeout.
     # https://github.com/synle/workflows/blob/main/.github/workflows/pr-js-yarn.yml
     uses: synle/workflows/.github/workflows/pr-js-yarn.yml@main
     permissions:

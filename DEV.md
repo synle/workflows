@@ -11,7 +11,7 @@ jobs:
     secrets: inherit
 ```
 
-See [README](README.md) for the full workflow and input list. Pin to a SHA or tag instead of `@main` for reproducible builds.
+See [Workflows](README.md#workflows) and [Inputs](README.md#inputs) in the README for available workflows and inputs. Pin to a SHA or tag instead of `@main` for reproducible builds.
 
 `cleanup-artifacts.yml` is not a `workflow_call` entrypoint — copy it into a consumer repo instead of referencing it with `uses:`.
 

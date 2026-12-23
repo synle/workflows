@@ -28,7 +28,7 @@ jobs:
   build:
     name: Make Format and Commit
     runs-on: ${{ inputs.os }}
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: write
 
