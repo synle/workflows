@@ -238,6 +238,10 @@ jobs:
         with:
           path: .
 
+      - name: Wait for Pages artifact visibility
+        if: inputs.deploy-to-pages && github.event_name == 'push'
+        run: sleep 60
+
       - name: Deploy to GitHub Pages
         if: inputs.deploy-to-pages && github.event_name == 'push'
         id: deployment
