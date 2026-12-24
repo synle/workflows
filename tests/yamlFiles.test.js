@@ -17,7 +17,9 @@ function findYamlIssues(rootDirectory) {
 
   while (pendingDirectories.length > 0) {
     const currentDirectory = pendingDirectories.pop();
-    const entries = readdirSync(currentDirectory, { withFileTypes: true }).sort((left, right) => (left.name < right.name ? -1 : Number(left.name > right.name)));
+    const entries = readdirSync(currentDirectory, { withFileTypes: true }).sort((left, right) =>
+      left.name < right.name ? -1 : Number(left.name > right.name),
+    );
 
     for (const entry of entries) {
       const entryPath = join(currentDirectory, entry.name);

@@ -1,6 +1,6 @@
 # synle/workflows
 
-Reusable GitHub Actions workflows for Node.js CI, formatting, artifact/release cleanup, and build-and-commit pipelines. Consumed via `workflow_call` from other repos in the `synle` org.
+Reusable GitHub Actions workflows for Node.js CI, formatting, artifact/release cleanup, and build-and-commit pipelines. This repository also runs tests, coverage, and formatting checks on pushes and pull requests.
 
 ## Quick Start
 
@@ -17,12 +17,14 @@ See [Workflows](README.md#workflows) and [Inputs](README.md#inputs) in the READM
 
 ## Local Development
 
-No build output; the only local loop is formatting:
+No build output; install development dependencies before running tests and formatting checks:
 
 ```bash
-npm install           # installs oxfmt (the sole devDependency)
-npm run format        # oxfmt --write .
-npm run format:check  # non-mutating CI gate
+npm install
+npm test
+npm run test:coverage
+npm run format
+npm run format:check
 ```
 
 Changes to a `*.yml` reusable workflow must be mirrored in its `*.template.yml` sibling.

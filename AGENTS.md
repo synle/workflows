@@ -35,11 +35,12 @@ bash setup-repo-node.sh # Bootstrap a new Node repo with .gitattributes, .gitign
 
 ### Reusable Workflows (`.github/workflows/`)
 
-Every `*.yml` here is a reusable workflow triggered via `workflow_call`, each with a matching `*.template.yml` showing how consumers should reference it — with one exception: `cleanup-artifacts.yml` is this repo's own scheduled self-maintenance job, not a reusable workflow, so it has no template and cannot be called with `uses:`.
+Reusable workflows in `.github/workflows/` use `workflow_call` and have matching `*.template.yml` caller snippets. The repository-owned `ci.yml` and scheduled `cleanup-artifacts.yml` are not reusable and have no templates.
 
 | Workflow                                     | Purpose                                                                                                                         |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `build-and-commit-sh.yml`                    | Full Node.js CI: install deps, `make build` or `build.sh`, format, commit artifacts, optionally test and deploy to GitHub Pages |
+| `ci.yml`                                      | Repository CI: install dependencies, enforce Vitest coverage, and check formatting on pushes and pull requests                 |
 | `cleanup-pr-artifacts.yml`                   | Delete artifacts (and optionally workflow runs) when a PR is closed or merged                                                   |
 | `cleanup-releases.yml`                       | Cleanup GitHub releases: delete old drafts and incomplete releases (missing assets) with dry-run support                        |
 | `pr-format-and-commit-code.yml`              | Lightweight: runs `oxfmt --write` on HTML/MD files, then commits (pin via the `oxfmt-version` input)                            |

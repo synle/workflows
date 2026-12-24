@@ -1,11 +1,12 @@
 # workflows
 
-Reusable GitHub Actions workflows and release actions. Call from any repo via `workflow_call`.
+Shared GitHub Actions workflows and release actions. Reusable workflows use `workflow_call`; `ci.yml` validates this repository on pushes and pull requests.
 
 ## Workflows
 
 | Workflow                                                                                                                      | Purpose                                                                           |
 | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [`ci.yml`](.github/workflows/ci.yml)                                                                                        | Repository CI: install dependencies, enforce coverage, and check formatting       |
 | [`build-and-commit-sh.yml`](.github/workflows/build-and-commit-sh.yml)                                                        | Node.js CI: install, build, format, commit artifacts, test, optional Pages deploy |
 | [`pr-js-yarn.yml`](.github/workflows/pr-js-yarn.yml)                                                                          | Yarn PR pipeline: install, format, test, build, commit                            |
 | [`pr-js-yarn-16.yml`](.github/workflows/pr-js-yarn-16.yml) / [`pr-js-yarn-16-v2.yml`](.github/workflows/pr-js-yarn-16-v2.yml) | Node 16 variants of `pr-js-yarn`                                                  |
@@ -87,6 +88,8 @@ curl -fsSL "https://github.com/synle/workflows/blob/main/setup-repo-node.sh?raw=
 ## Testing
 
 Run `npm test` to execute the Vitest suite. The suite validates every repository `.yml` and `.yaml` file, including workflow templates, for parse errors and empty content.
+
+Run `npm run test:coverage` to enforce per-file minimums of 80% statements, branches, functions, and lines. The `ci.yml` workflow runs coverage and formatting checks on pushes and pull requests.
 
 ## Formatting
 
